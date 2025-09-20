@@ -1,25 +1,27 @@
-package ru.yandex.practicum.catsgram.catsgram.controller;
+package ru.yandex.practicum.catsgram.service;
 
-import jakarta.annotation.PostConstruct;
+import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
-import ru.yandex.practicum.catsgram.catsgram.model.Post;
+import ru.yandex.practicum.catsgram.model.Post;
 
 import java.util.ArrayList;
 import java.util.List;
-
-@RestController
-public class PostController {
+@Service
+public class PostService {
     private List<Post> posts = new ArrayList<Post>();
-    @GetMapping("/posts")
+
+
     public List<Post> findAll() {
         return posts;
     }
-    @PostMapping("/posts")
-    public Post create(@RequestBody Post post) {
+
+
+    public Post create(Post post) {
         posts.add(post);
+
         return post;
     }
 }
+
