@@ -50,4 +50,5 @@ public class PostController {
         log.debug(post.toString());
         return post;
     }
+
 }

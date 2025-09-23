@@ -38,5 +38,26 @@ public class PostService {
 
         return post;
     }
+
+    public List<Post> findAllByUserEmail(String email, int size, String sort) {
+        boolean desc = "desc".equalsIgnoreCase(sort);
+        int limit = Math.max(0, size);
+
+        Comparator<Post> cmp = Comparator
+                .comparing(Post::getCreationDate,
+                        Comparator.nullsLast(Comparator.naturalOrder()))
+                .thenComparingLong(Post::getId);
+
+        if (desc) cmp = cmp.reversed();
+
+        return posts.stream()
+                .filter(p -> email != null
+                        && p.getAuthor() != null
+                        && email.equalsIgnoreCase(p.getAuthor()))
+                .sorted(cmp)
+                .limit(limit)
+                .toList();
+    }
+
 }
 
