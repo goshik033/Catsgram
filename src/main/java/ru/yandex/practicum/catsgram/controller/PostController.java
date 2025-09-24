@@ -6,11 +6,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import ru.yandex.practicum.catsgram.exception.PostNotFoundException;
+import ru.yandex.practicum.catsgram.exception.IncorrectParameterException;
 import ru.yandex.practicum.catsgram.model.Post;
+import ru.yandex.practicum.catsgram.model.SortOrder;
 import ru.yandex.practicum.catsgram.service.PostService;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/posts")
@@ -25,20 +27,24 @@ public class PostController {
     }
 
     @GetMapping("/{postId}")
-    public Optional<Post> findById(@PathVariable int postId) {
-        return postService.findById(postId);
+    public Post findById(@PathVariable int postId) {
+        if (postId <= 0)
+            throw new IncorrectParameterException("postId", "Должен быть положительным. Текущее значение: " + postId);
+        return postService.findById(postId)
+                .orElseThrow(() -> new PostNotFoundException(postId));
     }
 
 
     @GetMapping
     public List<Post> findAll(@RequestParam(defaultValue = "10") int size, @RequestParam(defaultValue = "desc") String sort, @RequestParam(defaultValue = "0") int page) {
-        if (!"asc".equalsIgnoreCase(sort) && !"desc".equalsIgnoreCase(sort)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "sort must be asc|desc");
+        SortOrder order = SortOrder.from(sort);
+        if (size <= 0) {
+            throw new IncorrectParameterException("size", "Должно быть положительным. Текущее значение: " + size);
         }
-        if (page < 0 || size <= 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "page>=0, size>0");
+        if (page < 0) {
+            throw new IncorrectParameterException("page", "Должно быть неотрицательным. Текущее значение: " + page);
         }
-        List<Post> posts = postService.findAll(size, sort, page * size);
+        List<Post> posts = postService.findAll(size, order.name().toLowerCase(), page * size);
         log.debug("Текущее количество постов:{}", posts.size());
         return posts;
     }

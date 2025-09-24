@@ -8,7 +8,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.stream.Collectors;
 
 @Service
 public class PostService {
@@ -19,10 +18,10 @@ public class PostService {
     public List<Post> findAll(int size, String sort, int from) {
         boolean desc = "desc".equalsIgnoreCase(sort);
         Comparator<Post> cmp = Comparator.comparing(Post::getCreationDate,
-                Comparator.nullsLast(Comparator.naturalOrder()));
+                Comparator.nullsLast(Comparator.naturalOrder())).thenComparing(Post::getId);
         if (desc) cmp = cmp.reversed();
         return posts.stream().sorted(cmp)
-                .skip(from).limit(size).collect(Collectors.toList());
+                .skip(from).limit(size).toList();
 
     }
 

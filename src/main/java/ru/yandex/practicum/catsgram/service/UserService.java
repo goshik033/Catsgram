@@ -21,14 +21,13 @@ public class UserService {
     }
 
     public Optional<User> findByEmail(String email) {
-        if (email == null) return Optional.empty();
         return Optional.ofNullable(users.get(email));
     }
 
     public User addUser(User user) {
         User prev = users.putIfAbsent(user.getEmail(), user);
         if (prev != null) {
-            throw new UserAlreadyExistException("Пользователь с таким email уже существует");
+            throw new UserAlreadyExistException(user.getEmail());
         }
         return user;
     }
