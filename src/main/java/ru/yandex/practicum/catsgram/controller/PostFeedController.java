@@ -17,8 +17,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/feed")
 public class PostFeedController {
-    private PostService postService;
-    private ObjectMapper mapper;
+    private final PostService postService;
+    private final ObjectMapper mapper;
 
     @Autowired
     public PostFeedController(PostService postService, ObjectMapper mapper) {
