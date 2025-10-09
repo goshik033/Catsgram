@@ -13,6 +13,7 @@ import ru.yandex.practicum.catsgram.model.User;
 import ru.yandex.practicum.catsgram.service.UserService;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/users")
@@ -32,26 +33,31 @@ public class UserController {
         return userService.findByEmail(email).orElseThrow(() -> new UserNotFoundException(email));
     }
 
-
-    @GetMapping
-    public List<User> getUsers() {
-        List<User> users = userService.getUsers();
-        log.debug("Количество пользователей в текущий момент:{}", users.size());
-        return users;
-    }
-
-    @PostMapping
-    public User addUser(@Valid @RequestBody User user) {
-        userService.addUser(user);
-        log.debug("Создан пользователь: email={}, name={}", user.getEmail(), user.getNickname());
-        return user;
-    }
-
-    @PutMapping
-    public User updateUser(@Valid @RequestBody User user) {
-        userService.updateUser(user);
-        return user;
-    }
+//    @GetMapping("/{login}")
+//    public Optional<User> getUser(@PathVariable String login) {
+//        return userService.findUserById(login);
+//    }
+//
+//
+//    @GetMapping
+//    public List<User> getUsers() {
+//        List<User> users = userService.getUsers();
+//        log.debug("Количество пользователей в текущий момент:{}", users.size());
+//        return users;
+//    }
+//
+//    @PostMapping
+//    public User addUser(@Valid @RequestBody User user) {
+//        userService.addUser(user);
+//        log.debug("Создан пользователь: email={}, name={}", user.getEmail(), user.getNickname());
+//        return user;
+//    }
+//
+//    @PutMapping
+//    public User updateUser(@Valid @RequestBody User user) {
+//        userService.updateUser(user);
+//        return user;
+//    }
 
 
 }

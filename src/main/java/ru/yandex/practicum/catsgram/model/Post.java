@@ -7,21 +7,22 @@ import lombok.Setter;
 
 import java.net.URL;
 import java.time.Instant;
+import java.time.LocalDate;
 
-@Getter
-@Setter
+@Data
 public class Post {
     private long id;
-    private final String author;
-    private final Instant creationDate = Instant.now();
+    private User author;
+    private  LocalDate creationDate;
     private String description;
-    private URL photoUrl;
+    private String photoUrl; ;
 
-    public Post(int id, String author, String description, URL photoUrl) {
+    public Post(int id, User author, String description, String photoUrl,LocalDate creationDate) {
         this.id = id;
         this.author = author;
         this.description = description;
         this.photoUrl = photoUrl;
+        this.creationDate = creationDate;
     }
 
 }

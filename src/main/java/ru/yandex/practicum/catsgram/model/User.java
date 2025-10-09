@@ -16,14 +16,11 @@ import java.time.LocalDate;
 public class User {
 
     @EqualsAndHashCode.Include
-    @Email(message = "Введите корректный e-mail")
-    @NotBlank(message = "E-mail обязателен")
-    private String email;
-
+    private String id;
+    @NotBlank(message = "username обязателен")
+    private String username;
     @NotBlank(message = "nickname обязателен")
     private String nickname;
 
-    @Past(message = "Дата рождения должна быть в прошлом")
-    private LocalDate birthday;
 
 }

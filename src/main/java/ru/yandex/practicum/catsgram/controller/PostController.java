@@ -34,19 +34,23 @@ public class PostController {
                 .orElseThrow(() -> new PostNotFoundException(postId));
     }
 
-
+//
+//    @GetMapping
+//    public List<Post> findAll(@RequestParam(defaultValue = "10") int size, @RequestParam(defaultValue = "desc") String sort, @RequestParam(defaultValue = "0") int page) {
+//        SortOrder order = SortOrder.from(sort);
+//        if (size <= 0) {
+//            throw new IncorrectParameterException("size", "Должно быть положительным. Текущее значение: " + size);
+//        }
+//        if (page < 0) {
+//            throw new IncorrectParameterException("page", "Должно быть неотрицательным. Текущее значение: " + page);
+//        }
+//        List<Post> posts = postService.findAll(size, order.name().toLowerCase(), page * size);
+//        log.debug("Текущее количество постов:{}", posts.size());
+//        return posts;
+//    }
     @GetMapping
-    public List<Post> findAll(@RequestParam(defaultValue = "10") int size, @RequestParam(defaultValue = "desc") String sort, @RequestParam(defaultValue = "0") int page) {
-        SortOrder order = SortOrder.from(sort);
-        if (size <= 0) {
-            throw new IncorrectParameterException("size", "Должно быть положительным. Текущее значение: " + size);
-        }
-        if (page < 0) {
-            throw new IncorrectParameterException("page", "Должно быть неотрицательным. Текущее значение: " + page);
-        }
-        List<Post> posts = postService.findAll(size, order.name().toLowerCase(), page * size);
-        log.debug("Текущее количество постов:{}", posts.size());
-        return posts;
+    public List<Post> findAll(@RequestParam String userId) {
+        return  postService.findPostsByUser(userId);
     }
 
     @PostMapping
